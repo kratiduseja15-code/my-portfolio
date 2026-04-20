@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio — AI/ML · Career Point University</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <!-- Three.js r128 from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ░░ GRAIN OVERLAY ░░ -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- ░░ CUSTOM CURSOR ░░ -->
+  <div id="cursor" aria-hidden="true">
+    <div id="cursor-inner"></div>
+    <div id="cursor-ring"></div>
+  </div>
+
+  <!-- ░░ PAGE LOADER ░░ -->
+  <div id="loader">
+    <div class="loader-bar"></div>
+    <span class="loader-label">INITIALISING_</span>
+  </div>
+
+  <!-- ════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════ -->
+  <nav id="nav">
+    <a href="#hero" class="nav-logo">
+      <span class="logo-bracket">{</span>
+      <span class="logo-text">KRATIKA DUSEJA</span>
+      <span class="logo-bracket">}</span>
+    </a>
+
+    <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span>
+    </button>
+
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="#about"      class="nav-link"><span class="link-num">01.</span>About</a></li>
+      <li><a href="#skills"     class="nav-link"><span class="link-num">02.</span>Skills</a></li>
+      <li><a href="#projects"   class="nav-link"><span class="link-num">03.</span>Projects</a></li>
+      <li><a href="#internships" class="nav-link"><span class="link-num">04.</span>Internships</a></li>
+      <li><a href="#roadmap"    class="nav-link"><span class="link-num">05.</span>Roadmap</a></li>
+      <li><a href="#contact"    class="nav-link"><span class="link-num">06.</span>Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ════════════════════════════════
+       HERO — SPLIT LAYOUT
+  ════════════════════════════════ -->
+  <section id="hero">
+    <div class="hero-left">
+      <p class="hero-tag hero-anim" style="--d:.1s">
+        <span class="tag-bar"></span>
+        B.TECH CSE · AI/ML · YEAR 1
+        <span class="tag-bar"></span>
+      </p>
+
+      <h1 class="hero-heading hero-anim" style="--d:.3s">
+        <span class="h-line"></span>
+        <span class="h-line accent">KRATIKA DUSEJA</span>
+      </h1>
+
+      <div class="hero-role hero-anim" style="--d:.5s">
+        <span class="role-prefix">$&gt;&nbsp;</span>
+        <span id="typewriter-el"></span>
+        <span class="type-cursor">_</span>
+      </div>
+
+      <p class="hero-bio hero-anim" style="--d:.7s">
+        First-year <strong>B.Tech CSE (AI/ML)</strong> student at
+        <strong>Career Point University, Kota</strong>.
+        Building foundations in Python, data science, and algorithms.
+        Zero projects today — infinite ambition for tomorrow.
+      </p>
+
+      <div class="hero-cta hero-anim" style="--d:.9s">
+        <a href="#skills" class="btn btn-fill">View Skills <span class="btn-icon">↓</span></a>
+        <a href="#contact" class="btn btn-line">Contact Me</a>
+      </div>
+
+      <!-- Stats row -->
+      <div class="hero-stats hero-anim" style="--d:1.1s">
+        <div class="hstat">
+          <span class="hstat-n" data-count="1">0</span>
+          <span class="hstat-l">Year</span>
+        </div>
+        <div class="hstat-sep"></div>
+        <div class="hstat">
+          <span class="hstat-n" data-count="6">0</span>
+          <span class="hstat-l">Skills</span>
+        </div>
+        <div class="hstat-sep"></div>
+        <div class="hstat">
+          <span class="hstat-n zero">0</span>
+          <span class="hstat-l">Projects</span>
+        </div>
+        <div class="hstat-sep"></div>
+        <div class="hstat">
+          <span class="hstat-n zero">0</span>
+          <span class="hstat-l">Internships</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- THREE.JS SPHERE -->
+    <div class="hero-right hero-anim" style="--d:.4s">
+      <div id="sphere-container">
+        <div class="sphere-label">HOVER TO RIPPLE</div>
+      </div>
+      <div class="sphere-caption">
+        <span>AI / ML</span>
+        <span class="sc-dot">●</span>
+        <span>Career Point University</span>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-cue">
+      <div class="scroll-track"><div class="scroll-thumb"></div></div>
+      <span>SCROLL</span>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       ABOUT
+  ════════════════════════════════ -->
+  <section id="about" class="section">
+    <div class="container">
+      <header class="sec-header reveal">
+        <span class="sec-eyebrow">01 / About</span>
+        <h2 class="sec-title">Who I <em>Am</em></h2>
+      </header>
+
+      <div class="about-grid reveal">
+        <!-- Terminal code block -->
+        <div class="terminal">
+          <div class="terminal-topbar">
+            <span class="tb-dot" style="background:#ff5f56"></span>
+            <span class="tb-dot" style="background:#ffbd2e"></span>
+            <span class="tb-dot" style="background:#27c93f"></span>
+            <span class="tb-fname">student_profile.py</span>
+          </div>
+          <pre class="terminal-code"><code><span class="ky">class</span> <span class="cl">Student</span>:
+    <span class="ky">def</span> <span class="fn">__init__</span>(self):
+        self.name       = <span class="st">"Kratika duseja"</span>
+        self.university = <span class="st">"Career Point University"</span>
+        self.degree     = <span class="st">"B.Tech CSE (AI/ML)"</span>
+        self.year       = <span class="nm">1</span>
+        self.cgpa       = <span class="st">"Building it 🔥"</span>
+        self.location   = <span class="st">"Kota, Rajasthan"</span>
+        self.goal       = <span class="st">"ML Engineer by 2029"</span>
+        self.hobbies    = [
+            <span class="st">"Competitive Coding"</span>,
+            <span class="st">"Reading AI Papers"</span>,
+            <span class="st">"DSA Practice"</span>,
+        ]
+
+    <span class="ky">def</span> <span class="fn">currently_learning</span>(self):
+        <span class="ky">return</span> {
+            <span class="st">"Python"</span>: <span class="st">"OOP & Libraries"</span>,
+            <span class="st">"DSA"</span>   : <span class="st">"Recursion & Trees"</span>,
+            <span class="st">"Math"</span>  : <span class="st">"Linear Algebra"</span>,
+        }
+
+<span class="cm"># Instantiating...</span>
+me = Student()
+<span class="fn">print</span>(<span class="st">f"Hello, I'm {me.name}!"</span>)
+<span class="out">&gt; Hello, I'm Your Name!</span></code></pre>
+        </div>
+
+        <!-- Bio cards -->
+        <div class="about-cards">
+          <div class="acard">
+            <span class="acard-icon">🎓</span>
+            <div>
+              <h3>Career Point University</h3>
+              <p>B.Tech CSE with specialization in AI/ML. Batch of 2028. Kota, Rajasthan — the coaching capital of India.</p>
+            </div>
+          </div>
+          <div class="acard">
+            <span class="acard-icon">🧠</span>
+            <div>
+              <h3>AI/ML Specialization</h3>
+              <p>Diving into the mathematics of intelligence — from linear algebra to neural networks. One algorithm at a time.</p>
+            </div>
+          </div>
+          <div class="acard">
+            <span class="acard-icon">🚀</span>
+            <div>
+              <h3>Year 1 — Foundation Mode</h3>
+              <p>No projects, no internships yet. Pure learning. Building the skills that will power real ML systems tomorrow.</p>
+            </div>
+          </div>
+          <div class="acard">
+            <span class="acard-icon">💡</span>
+            <div>
+              <h3>Open to Collaborations</h3>
+              <p>Looking for study partners, mentors, and seniors in AI/ML. Let's learn and build together.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       SKILLS
+  ════════════════════════════════ -->
+  <section id="skills" class="section">
+    <div class="container">
+      <header class="sec-header reveal">
+        <span class="sec-eyebrow">02 / Technical Skills</span>
+        <h2 class="sec-title">My <em>Arsenal</em></h2>
+      </header>
+
+      <p class="skills-intro reveal">
+        <span class="mono-label">// Current proficiency — Year 1, Semester 1</span>
+      </p>
+
+      <div class="skills-grid reveal">
+
+        <div class="skill-card">
+          <div class="sk-header">
+            <span class="sk-emoji">🐍</span>
+            <div class="sk-meta">
+              <h3 class="sk-name">Python</h3>
+              <span class="sk-cat">Core Language</span>
+            </div>
+            <span class="sk-pct">75%</span>
+          </div>
+          <div class="sk-track"><div class="sk-fill" data-w="75"></div></div>
+          <p class="sk-desc">Variables, loops, functions, OOP, file handling, list comprehensions. Actively learning the data science ecosystem.</p>
+          <div class="sk-chips">
+            <span>Syntax</span><span>OOP</span><span>Functions</span><span>File I/O</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="sk-header">
+            <span class="sk-emoji">⚙️</span>
+            <div class="sk-meta">
+              <h3 class="sk-name">C Language</h3>
+              <span class="sk-cat">Systems Programming</span>
+            </div>
+            <span class="sk-pct">68%</span>
+          </div>
+          <div class="sk-track"><div class="sk-fill" data-w="68"></div></div>
+          <p class="sk-desc">Pointers, memory management, arrays, structures, dynamic allocation. Foundation of low-level thinking.</p>
+          <div class="sk-chips">
+            <span>Pointers</span><span>Memory</span><span>Structs</span><span>Arrays</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="sk-header">
+            <span class="sk-emoji">🐼</span>
+            <div class="sk-meta">
+              <h3 class="sk-name">Pandas</h3>
+              <span class="sk-cat">Data Manipulation</span>
+            </div>
+            <span class="sk-pct">58%</span>
+          </div>
+          <div class="sk-track"><div class="sk-fill" data-w="58"></div></div>
+          <p class="sk-desc">DataFrames, Series, CSV operations, filtering, groupby, basic data cleaning pipelines.</p>
+          <div class="sk-chips">
+            <span>DataFrame</span><span>groupby</span><span>merge</span><span>CSV</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="sk-header">
+            <span class="sk-emoji">🔢</span>
+            <div class="sk-meta">
+              <h3 class="sk-name">NumPy</h3>
+              <span class="sk-cat">Numerical Computing</span>
+            </div>
+            <span class="sk-pct">62%</span>
+          </div>
+          <div class="sk-track"><div class="sk-fill" data-w="62"></div></div>
+          <p class="sk-desc">ndarray, vectorized ops, broadcasting, linear algebra basics, random number generation for simulations.</p>
+          <div class="sk-chips">
+            <span>ndarray</span><span>Broadcasting</span><span>linalg</span><span>Random</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="sk-header">
+            <span class="sk-emoji">📊</span>
+            <div class="sk-meta">
+              <h3 class="sk-name">Data Visualization</h3>
+              <span class="sk-cat">Matplotlib · Seaborn</span>
+            </div>
+            <span class="sk-pct">55%</span>
+          </div>
+          <div class="sk-track"><div class="sk-fill" data-w="55"></div></div>
+          <p class="sk-desc">Line plots, bar charts, histograms, scatter plots, heatmaps. Learning to tell stories with data.</p>
+          <div class="sk-chips">
+            <span>Matplotlib</span><span>Seaborn</span><span>Heatmaps</span><span>Subplots</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="sk-header">
+            <span class="sk-emoji">🌳</span>
+            <div class="sk-meta">
+              <h3 class="sk-name">DSA</h3>
+              <span class="sk-cat">Data Structures & Algorithms</span>
+            </div>
+            <span class="sk-pct">70%</span>
+          </div>
+          <div class="sk-track"><div class="sk-fill" data-w="70"></div></div>
+          <p class="sk-desc">Arrays, linked lists, stacks, queues, recursion, sorting algorithms, basic trees. Core of CS thinking.</p>
+          <div class="sk-chips">
+            <span>Arrays</span><span>Linked List</span><span>Sorting</span><span>Recursion</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       PROJECTS
+  ════════════════════════════════ -->
+  <section id="projects" class="section">
+    <div class="container">
+      <header class="sec-header reveal">
+        <span class="sec-eyebrow">03 / ML Projects</span>
+        <h2 class="sec-title">The <em>Work</em></h2>
+      </header>
+
+      <div class="empty-state reveal">
+        <div class="es-terminal">
+          <div class="terminal-topbar">
+            <span class="tb-dot" style="background:#ff5f56"></span>
+            <span class="tb-dot" style="background:#ffbd2e"></span>
+            <span class="tb-dot" style="background:#27c93f"></span>
+            <span class="tb-fname">projects.sh</span>
+          </div>
+          <pre class="terminal-code"><code><span class="cm"># Scanning project directory...</span>
+$ ls -la ~/ml_projects/
+
+total <span class="nm">0</span>
+drwxr-xr-x  projects/  <span class="cm">[EMPTY]</span>
+
+$ cat internships.log
+<span class="er">cat: internships.log: No such file yet</span>
+
+$ python -c <span class="st">"print('Status: Building foundations...')"</span>
+<span class="out">Status: Building foundations...</span>
+
+$ echo <span class="st">"Year 1 — Learning phase active. Projects incoming 🚀"</span>
+<span class="out">Year 1 — Learning phase active. Projects incoming 🚀</span></code></pre>
+        </div>
+
+        <div class="es-info">
+          <div class="es-badge">
+            <span class="es-icon">🛠</span>
+            <h3>Under Construction</h3>
+          </div>
+          <p>I'm in my first year, laying the groundwork. These slots will fill with real ML projects as I progress through my degree.</p>
+          <div class="coming-grid">
+            <div class="coming-item">
+              <span class="ci-icon">📓</span>
+              <span>EDA Notebooks</span>
+            </div>
+            <div class="coming-item">
+              <span class="ci-icon">🤖</span>
+              <span>ML Basics</span>
+            </div>
+            <div class="coming-item">
+              <span class="ci-icon">🏆</span>
+              <span>Kaggle Comps</span>
+            </div>
+            <div class="coming-item">
+              <span class="ci-icon">🌐</span>
+              <span>Web Scraping</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       INTERNSHIPS
+  ════════════════════════════════ -->
+  <section id="internships" class="section">
+    <div class="container">
+      <header class="sec-header reveal">
+        <span class="sec-eyebrow">04 / Internships & Experience</span>
+        <h2 class="sec-title">Industry <em>Exposure</em></h2>
+      </header>
+
+      <div class="internship-empty reveal">
+        <div class="ie-grid">
+          <div class="ie-left">
+            <div class="ie-status">
+              <span class="ie-dot"></span>
+              <span class="mono-label">STATUS: SEEKING OPPORTUNITIES</span>
+            </div>
+            <h3 class="ie-heading">No Internships Yet</h3>
+            <p class="ie-sub">Year 1 is about building skills before seeking experience. Target: first internship by Year 2 summer.</p>
+
+            <div class="ie-timeline">
+              <div class="ie-step active">
+                <span class="step-num">01</span>
+                <div class="step-body">
+                  <strong>Now — Year 1</strong>
+                  <span>Core skills & foundations</span>
+                </div>
+              </div>
+              <div class="ie-step">
+                <span class="step-num">02</span>
+                <div class="step-body">
+                  <strong>Summer 2026</strong>
+                  <span>First internship target</span>
+                </div>
+              </div>
+              <div class="ie-step">
+                <span class="step-num">03</span>
+                <div class="step-body">
+                  <strong>Year 3</strong>
+                  <span>Research / Startup internship</span>
+                </div>
+              </div>
+              <div class="ie-step">
+                <span class="step-num">04</span>
+                <div class="step-body">
+                  <strong>Pre-Placement</strong>
+                  <span>Full-time ML role</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ie-right">
+            <div class="ie-card-placeholder">
+              <div class="icp-inner">
+                <span class="icp-label">INTERNSHIP CARD</span>
+                <span class="icp-sub">Coming Summer 2026</span>
+                <div class="icp-lines">
+                  <div class="icp-line" style="width:60%"></div>
+                  <div class="icp-line" style="width:40%"></div>
+                  <div class="icp-line" style="width:80%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       ROADMAP
+  ════════════════════════════════ -->
+  <section id="roadmap" class="section">
+    <div class="container">
+      <header class="sec-header reveal">
+        <span class="sec-eyebrow">05 / Learning Roadmap</span>
+        <h2 class="sec-title">The <em>Path</em></h2>
+      </header>
+
+      <div class="roadmap-grid reveal">
+        <div class="rm-card active-rm">
+          <div class="rm-phase">PHASE 01 · NOW</div>
+          <h3>Foundations</h3>
+          <ul>
+            <li class="done">✅ Python — OOP & syntax</li>
+            <li class="done">✅ C — Pointers & memory</li>
+            <li class="done">✅ DSA — Arrays, sorting, recursion</li>
+            <li class="doing">🔄 NumPy & Pandas — In progress</li>
+            <li class="doing">🔄 Data Visualization — Learning</li>
+          </ul>
+          <div class="rm-badge current">CURRENT</div>
+        </div>
+
+        <div class="rm-card">
+          <div class="rm-phase">PHASE 02 · YEAR 1 END</div>
+          <h3>First ML Steps</h3>
+          <ul>
+            <li>⏳ Scikit-learn basics</li>
+            <li>⏳ Linear & Logistic Regression</li>
+            <li>⏳ Statistics & Probability</li>
+            <li>⏳ First Kaggle submission</li>
+          </ul>
+        </div>
+
+        <div class="rm-card">
+          <div class="rm-phase">PHASE 03 · YEAR 2</div>
+          <h3>Deep Learning</h3>
+          <ul>
+            <li>⏳ TensorFlow / PyTorch</li>
+            <li>⏳ CNNs & RNNs</li>
+            <li>⏳ Computer Vision basics</li>
+            <li>⏳ First real project</li>
+          </ul>
+        </div>
+
+        <div class="rm-card">
+          <div class="rm-phase">PHASE 04 · YEAR 3–4</div>
+          <h3>Industry Ready</h3>
+          <ul>
+            <li>⏳ Internships & Research</li>
+            <li>⏳ LLMs & Transformers</li>
+            <li>⏳ Open Source Contributions</li>
+            <li>⏳ Full ML Portfolio</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       CONTACT
+  ════════════════════════════════ -->
+  <section id="contact" class="section">
+    <div class="container">
+      <header class="sec-header reveal">
+        <span class="sec-eyebrow">06 / Contact</span>
+        <h2 class="sec-title">Say <em>Hello</em></h2>
+      </header>
+
+      <div class="contact-layout reveal">
+        <div class="contact-left">
+          <p class="contact-big">
+            Open to <span class="text-accent">study groups</span>,
+            <span class="text-accent">mentorship</span>, and
+            <span class="text-accent">project collaborations</span>.
+          </p>
+          <p class="contact-sub">
+            First-year student actively looking for mentors, seniors, and peers in the AI/ML space.
+            Drop a message — I respond to every one.
+          </p>
+          <div class="contact-links">
+            <a href="mailto:you@example.com" class="clink">
+              <span class="clink-icon">→</span>
+              <span class="clink-text">you@example.com</span>
+            </a>
+            <a href="https://github.com" target="_blank" class="clink">
+              <span class="clink-icon">→</span>
+              <span class="clink-text">github.com/yourhandle</span>
+            </a>
+            <a href="https://linkedin.com" target="_blank" class="clink">
+              <span class="clink-icon">→</span>
+              <span class="clink-text">linkedin.com/in/yourprofile</span>
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="cf-group">
+            <label class="cf-label">NAME</label>
+            <input class="cf-input" type="text" placeholder="Your full name" required/>
+          </div>
+          <div class="cf-group">
+            <label class="cf-label">EMAIL</label>
+            <input class="cf-input" type="email" placeholder="your@email.com" required/>
+          </div>
+          <div class="cf-group">
+            <label class="cf-label">MESSAGE</label>
+            <textarea class="cf-input cf-textarea" rows="4" placeholder="Hey! I'd love to connect..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-fill full-w">
+            <span class="btn-text">SEND MESSAGE</span>
+            <span class="btn-icon">→</span>
+          </button>
+          <div class="cf-success" id="cfSuccess">
+            ✅ Sent! I'll get back to you soon.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       FOOTER
+  ════════════════════════════════ -->
+  <footer id="footer">
+    <div class="container footer-inner">
+      <span class="footer-logo">
+        <span class="logo-bracket">{</span>
+        kratika duseja
+        <span class="logo-bracket">}</span>
+      </span>
+      <p class="footer-tag">B.Tech CSE (AI/ML) · Career Point University · 2025–2028</p>
+      <p class="footer-copy">Made with <span class="heart">♥</span> and a lot of Python</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
